@@ -13,8 +13,9 @@ const pages = {
   articles: 'مقالات', stories: 'روایت‌ها', podcast: 'پادکست', research: 'پژوهش و دانش',
   heritage: 'فرهنگ و هنر', industry: 'صنعت و نوآوری', categories: 'دسته‌بندی‌ها',
   about: 'درباره ما', english: 'نسخه انگلیسی', instagram: 'اینستاگرام',
-  telegram: 'تلگرام', linkedin: 'لینکدین'
+  contact: 'تماس با ما', telegram: 'تلگرام', linkedin: 'لینکدین'
 };
+app.get('/essay', (req, res) => res.sendFile(path.join(__dirname, 'public', 'essay.html')));
 for (const [slug, title] of Object.entries(pages)) {
   app.get('/' + slug, (req, res) => res.send(comingSoon(title)));
 }
