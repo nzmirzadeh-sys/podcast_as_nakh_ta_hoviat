@@ -188,8 +188,8 @@ section.show{padding:0;background:#efe3d3}
 .mc{display:block;aspect-ratio:calc(var(--w)/var(--h));border-radius:14px;background:url(/images/threads.png) no-repeat;background-size:calc(1672/var(--w)*100%) auto;background-position:calc(var(--x)/(1672 - var(--w))*100%) calc(var(--y)/(941 - var(--h))*100%);box-shadow:0 8px 22px rgba(53,45,43,.18);transition:transform .3s ease,box-shadow .3s ease}
 .mc:active{transform:scale(.975);box-shadow:0 3px 10px rgba(53,45,43,.2)}
 .mc{opacity:0;transform:translateY(22px);animation:mcin .8s ease forwards;animation-play-state:paused}
-.mt.in .mc{animation-play-state:running}.mc:nth-child(2){animation-delay:.12s}.mc:nth-child(3){animation-delay:.24s}.mc:nth-child(4){animation-delay:.36s}.mc:nth-child(5){animation-delay:.48s}
-@keyframes mcin{to{opacity:1;transform:none}}
+.mt.in .mc{animation-play-state:running}.mc{animation:mcin .8s ease forwards paused,mfloat 6.5s ease-in-out infinite}.mt.in .mc{animation-play-state:running,running}.mc:nth-child(2){animation-duration:.8s,7.4s}.mc:nth-child(3){animation-duration:.8s,6s}.mc:nth-child(4){animation-duration:.8s,7s}.mc:nth-child(5){animation-duration:.8s,6.8s}.mc:nth-child(2){animation-delay:.12s,-1.8s}.mc:nth-child(3){animation-delay:.24s,-3.4s}.mc:nth-child(4){animation-delay:.36s,-.9s}.mc:nth-child(5){animation-delay:.48s,-4.6s}
+@keyframes mcin{to{opacity:1;transform:none}}@keyframes mfloat{50%{translate:0 -6px}}
 .me-art{aspect-ratio:932/941;background:url(/images/essay.png) no-repeat;background-size:calc(1672/932*100%) auto;background-position:100% 0;position:relative}
 .me-art::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(transparent,#efe3d3)}
 .me-txt{padding:0 5vw 3rem;margin-top:-1.5rem;position:relative}.me-txt h2{font-size:2.3rem;max-width:none;color:var(--forest);font-weight:700;margin-bottom:.4rem}
@@ -320,5 +320,6 @@ const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&(x.target.
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 for(const [sel,url] of [['.hi','/heritage'],['#rl li','/research'],['#ind>div','/industry']])document.querySelectorAll(sel).forEach(el=>{el.style.cursor='pointer';el.tabIndex=0;el.setAttribute('role','link');el.onclick=()=>location.href=url;el.onkeydown=e=>e.key=='Enter'&&el.onclick()});
 </script>
+<script src="/live.js" defer></script>
 </body>
 </html>
